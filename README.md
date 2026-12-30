@@ -109,12 +109,12 @@ tests/               python -m unittest discover -s tests
 
 ## AI use
 
-We used Anthropic's Claude to build this repository. Based on our
-instructions, it wrote and debugged much of the code, ran the experiments
-with it, and drafted the documentation. The correct decisions and the
-scores come from programs, not from a language model. Claude Opus 5.5 is
-also one of the models we evaluate. The authors take full responsibility
-for the content.
+We used a large language model (Anthropic Claude) as a writing assistant in
+the paper and in this documentation. It also helped revise and debug our
+experiment and analysis code. We designed the experiments and checked the
+numbers and the claims in the paper against the raw experiment outputs. We
+carefully reviewed and revised the text and take full responsibility for the
+content.
 
 ## Citation
 
