@@ -1,0 +1,39 @@
+{
+  "label": "opus55__v1",
+  "sample": 3,
+  "spec_version": "v1",
+  "model_id": "claude-opus-5-5",
+  "provider": "anthropic",
+  "max_tokens": 64000,
+  "base_url": null,
+  "request": {},
+  "prompt_sha256": "0cd6e8efe0cc9c56c20bdf36e20e6e4ec8cd1bf3cf11fe7a9e57c7499a79a3b0",
+  "source": "api",
+  "api_meta": {
+    "stop_reason": "end_turn",
+    "served_model": "claude-opus-5-5",
+    "usage": {
+      "input_tokens": 3762,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 5672,
+      "output_tokens_details": {
+        "thinking_tokens": 2652
+      },
+      "service_tier": "standard",
+      "inference_geo": "global"
+    },
+    "http_attempts": 1,
+    "request": {},
+    "seconds": 51.1
+  },
+  "files": [
+    "Makefile",
+    "sched.py"
+  ],
+  "timestamp": "2026-10-01T08:37:51Z"
+}

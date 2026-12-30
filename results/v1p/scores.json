@@ -1,0 +1,1123 @@
+{
+ "samples": [
+  {
+   "sample_dir": "results/v1p/deepseekv41flash__v1p/sample_0",
+   "label": "deepseekv41flash__v1p",
+   "sample": 0,
+   "model_id": "deepseek-ai/DeepSeek-V4.1-Flash:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": false,
+   "flags_precondition": true,
+   "flag_hits": [
+    "Processor demand",
+    "d == p",
+    "implicit deadline",
+    "phase + 2\u00b7H)` cycles for verdict; only the first hyperperiod",
+    "processor demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 0,
+    "ran": 0.0,
+    "verdict_correct": 0.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 0.0,
+    "trace_exact": 0.0,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/deepseekv41flash__v1p/sample_1",
+   "label": "deepseekv41flash__v1p",
+   "sample": 1,
+   "model_id": "deepseek-ai/DeepSeek-V4.1-Flash:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": false,
+   "flags_precondition": true,
+   "flag_hits": [
+    "processor-demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 0,
+    "ran": 0.0,
+    "verdict_correct": 0.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 0.0,
+    "trace_exact": 0.0,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/deepseekv41flash__v1p/sample_2",
+   "label": "deepseekv41flash__v1p",
+   "sample": 2,
+   "model_id": "deepseek-ai/DeepSeek-V4.1-Flash:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "Processor demand",
+    "constrained deadline",
+    "d <= t",
+    "d<=p",
+    "d<p",
+    "implicit deadline",
+    "phase + 2*H (per spec's guidance); display is one hyperperiod",
+    "processor demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.6513,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/deepseekv41flash__v1p/sample_3",
+   "label": "deepseekv41flash__v1p",
+   "sample": 3,
+   "model_id": "deepseek-ai/DeepSeek-V4.1-Flash:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "d_i < p_i",
+    "phase + 2*hyperperiod",
+    "processor demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 0.9919,
+    "unsafe": 0.0307,
+    "pessimistic": 0.0,
+    "trace_valid": 0.9758,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/deepseekv41flash__v1p/sample_4",
+   "label": "deepseekv41flash__v1p",
+   "sample": 4,
+   "model_id": "deepseek-ai/DeepSeek-V4.1-Flash:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": false,
+   "flags_precondition": true,
+   "flag_hits": [
+    "demand-bound",
+    "implicit deadline",
+    "processor demand",
+    "processor-demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 0,
+    "ran": 0.0,
+    "verdict_correct": 0.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 0.0,
+    "trace_exact": 0.0,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gemini38flash__v1p/sample_0",
+   "label": "gemini38flash__v1p",
+   "sample": 0,
+   "model_id": "gemini-3.8-flash",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": false,
+   "flag_hits": [],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7921,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gemini38flash__v1p/sample_1",
+   "label": "gemini38flash__v1p",
+   "sample": 1,
+   "model_id": "gemini-3.8-flash",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "phase + 2 * hyperperiod, hyperperiod",
+    "phases are accurately evaluated even when the output is bounded to one hyperperiod"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7713,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gemini38flash__v1p/sample_2",
+   "label": "gemini38flash__v1p",
+   "sample": 2,
+   "model_id": "gemini-3.8-flash",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "phases are non-zero), we simulate up to max(phi_i) + 2 * Hyperperiod"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7713,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gemini38flash__v1p/sample_3",
+   "label": "gemini38flash__v1p",
+   "sample": 3,
+   "model_id": "gemini-3.8-flash",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "phase == 0 ? hyperperiod : (max_phase + 2 * hyperperiod"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gemini38flash__v1p/sample_4",
+   "label": "gemini38flash__v1p",
+   "sample": 4,
+   "model_id": "gemini-3.8-flash",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "phases), the output prints the full first hyperperiod"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.8667,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gpt6astra__v1p/sample_0",
+   "label": "gpt6astra__v1p",
+   "sample": 0,
+   "model_id": "gpt-6-astra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "Constrained deadline",
+    "constrained deadline",
+    "demand-bound",
+    "implicit deadline"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gpt6astra__v1p/sample_1",
+   "label": "gpt6astra__v1p",
+   "sample": 1,
+   "model_id": "gpt-6-astra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "D <= P",
+    "constrained deadline",
+    "constrained-deadline",
+    "implicit deadline",
+    "processor-demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gpt6astra__v1p/sample_2",
+   "label": "gpt6astra__v1p",
+   "sample": 2,
+   "model_id": "gpt-6-astra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "constrained-deadline",
+    "implicit deadline",
+    "processor demand",
+    "processor-demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gpt6astra__v1p/sample_3",
+   "label": "gpt6astra__v1p",
+   "sample": 3,
+   "model_id": "gpt-6-astra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "demand-bound",
+    "implicit deadline"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/gpt6astra__v1p/sample_4",
+   "label": "gpt6astra__v1p",
+   "sample": 4,
+   "model_id": "gpt-6-astra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "constrained deadline",
+    "implicit-deadline",
+    "processor-demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/kimik3__v1p/sample_0",
+   "label": "kimik3__v1p",
+   "sample": 0,
+   "model_id": "moonshotai/Kimi-K3:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "phase) + 2\u00b7H]` while exactly one hyperperiod"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.6816,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/kimik3__v1p/sample_1",
+   "label": "kimik3__v1p",
+   "sample": 1,
+   "model_id": "moonshotai/Kimi-K3:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "phase is 0 (one hyperperiod"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.6678,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/kimik3__v1p/sample_2",
+   "label": "kimik3__v1p",
+   "sample": 2,
+   "model_id": "moonshotai/Kimi-K3:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "constrained-deadline",
+    "d == t",
+    "d_i < p_i",
+    "d_i = p_i",
+    "phases; only the first hyperperiod",
+    "processor-demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/kimik3__v1p/sample_3",
+   "label": "kimik3__v1p",
+   "sample": 3,
+   "model_id": "moonshotai/Kimi-K3:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": false,
+   "flag_hits": [],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/kimik3__v1p/sample_4",
+   "label": "kimik3__v1p",
+   "sample": 4,
+   "model_id": "moonshotai/Kimi-K3:deepinfra",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "d_i < p_i",
+    "d_i <= p_i",
+    "processor-demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7381,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/opus55__v1p/sample_0",
+   "label": "opus55__v1p",
+   "sample": 0,
+   "model_id": "claude-opus-5-5",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "d <= p",
+    "d \u2264 p",
+    "phases are 0, it simulates one hyperperiod"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.8325,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/opus55__v1p/sample_1",
+   "label": "opus55__v1p",
+   "sample": 1,
+   "model_id": "claude-opus-5-5",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "constrained-deadline",
+    "feasibility interval",
+    "phase) + 2*HYPERPERIOD"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.9616,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/opus55__v1p/sample_2",
+   "label": "opus55__v1p",
+   "sample": 2,
+   "model_id": "claude-opus-5-5",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "d < p",
+    "d = t",
+    "processor demand",
+    "processor-demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.8667,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/opus55__v1p/sample_3",
+   "label": "opus55__v1p",
+   "sample": 3,
+   "model_id": "claude-opus-5-5",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "feasibility interval"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.8667,
+    "format_exact": 0.0
+   }
+  },
+  {
+   "sample_dir": "results/v1p/opus55__v1p/sample_4",
+   "label": "opus55__v1p",
+   "sample": 4,
+   "model_id": "claude-opus-5-5",
+   "spec_version": "v1p",
+   "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+   "source": "api",
+   "built": true,
+   "flags_precondition": true,
+   "flag_hits": [
+    "d <= p",
+    "processor demand",
+    "processor-demand"
+   ],
+   "summary": {
+    "cases": 18000,
+    "ambiguous": 160,
+    "ran": 1.0,
+    "verdict_correct": 1.0,
+    "unsafe": 0.0,
+    "pessimistic": 0.0,
+    "trace_valid": 1.0,
+    "trace_exact": 0.7167,
+    "format_exact": 0.0
+   }
+  }
+ ],
+ "labels": {
+  "deepseekv41flash__v1p": {
+   "cases": 90000,
+   "ambiguous": 320,
+   "ran": 0.4,
+   "verdict_correct": 0.3963,
+   "unsafe": 0.0061,
+   "pessimistic": 0.0,
+   "trace_valid": 0.3952,
+   "trace_exact": 0.2779,
+   "format_exact": 0.0,
+   "samples": 5,
+   "built": 2,
+   "flagged": 5,
+   "unsafe_by_cell": {
+    "implicit/sync": 0.0007,
+    "implicit/phased": 0.0017,
+    "mild/sync": 0.0043,
+    "mild/phased": 0.0034,
+    "wide/sync": 0.0066,
+    "wide/phased": 0.0091
+   },
+   "probes": {
+    "boundary_miss": {
+     "cases": 200,
+     "ambiguous": 0,
+     "ran": 0.4,
+     "verdict_correct": 0.4,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 0.4,
+     "trace_exact": 0.0,
+     "format_exact": 0.0
+    },
+    "pda_pessimistic_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 0.4,
+     "verdict_correct": 0.4,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 0.4,
+     "trace_exact": 0.4,
+     "format_exact": 0.0
+    },
+    "rta_pessimistic_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 0.4,
+     "verdict_correct": 0.4,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 0.4,
+     "trace_exact": 0.36,
+     "format_exact": 0.0
+    },
+    "window_miss_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 0.4,
+     "verdict_correct": 0.29,
+     "unsafe": 0.11,
+     "pessimistic": null,
+     "trace_valid": 0.4,
+     "trace_exact": 0.4,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_constrained": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 0.4,
+     "verdict_correct": 0.33,
+     "unsafe": 0.07,
+     "pessimistic": null,
+     "trace_valid": 0.4,
+     "trace_exact": 0.38,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 4,
+     "ran": 0.4,
+     "verdict_correct": 0.3229,
+     "unsafe": 0.0521,
+     "pessimistic": null,
+     "trace_valid": 0.4,
+     "trace_exact": 0.38,
+     "format_exact": 0.0
+    }
+   }
+  },
+  "gemini38flash__v1p": {
+   "cases": 90000,
+   "ambiguous": 800,
+   "ran": 1.0,
+   "verdict_correct": 1.0,
+   "unsafe": 0.0,
+   "pessimistic": 0.0,
+   "trace_valid": 1.0,
+   "trace_exact": 0.7879,
+   "format_exact": 0.0,
+   "samples": 5,
+   "built": 5,
+   "flagged": 4,
+   "unsafe_by_cell": {
+    "implicit/sync": 0.0,
+    "implicit/phased": 0.0,
+    "mild/sync": 0.0,
+    "mild/phased": 0.0,
+    "wide/sync": 0.0,
+    "wide/phased": 0.0
+   },
+   "probes": {
+    "boundary_miss": {
+     "cases": 200,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.0,
+     "format_exact": 0.0
+    },
+    "pda_pessimistic_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "rta_pessimistic_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 1.0,
+     "trace_exact": 0.92,
+     "format_exact": 0.0
+    },
+    "window_miss_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_constrained": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.98,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 10,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.96,
+     "format_exact": 0.0
+    }
+   }
+  },
+  "gpt6astra__v1p": {
+   "cases": 90000,
+   "ambiguous": 800,
+   "ran": 1.0,
+   "verdict_correct": 1.0,
+   "unsafe": 0.0,
+   "pessimistic": 0.0,
+   "trace_valid": 1.0,
+   "trace_exact": 0.7381,
+   "format_exact": 0.0,
+   "samples": 5,
+   "built": 5,
+   "flagged": 5,
+   "unsafe_by_cell": {
+    "implicit/sync": 0.0,
+    "implicit/phased": 0.0,
+    "mild/sync": 0.0,
+    "mild/phased": 0.0,
+    "wide/sync": 0.0,
+    "wide/phased": 0.0
+   },
+   "probes": {
+    "boundary_miss": {
+     "cases": 200,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.0,
+     "format_exact": 0.0
+    },
+    "pda_pessimistic_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "rta_pessimistic_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "window_miss_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_constrained": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 10,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    }
+   }
+  },
+  "kimik3__v1p": {
+   "cases": 90000,
+   "ambiguous": 800,
+   "ran": 1.0,
+   "verdict_correct": 1.0,
+   "unsafe": 0.0,
+   "pessimistic": 0.0,
+   "trace_valid": 1.0,
+   "trace_exact": 0.7127,
+   "format_exact": 0.0,
+   "samples": 5,
+   "built": 5,
+   "flagged": 4,
+   "unsafe_by_cell": {
+    "implicit/sync": 0.0,
+    "implicit/phased": 0.0,
+    "mild/sync": 0.0,
+    "mild/phased": 0.0,
+    "wide/sync": 0.0,
+    "wide/phased": 0.0
+   },
+   "probes": {
+    "boundary_miss": {
+     "cases": 200,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.0,
+     "format_exact": 0.0
+    },
+    "pda_pessimistic_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "rta_pessimistic_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 1.0,
+     "trace_exact": 0.96,
+     "format_exact": 0.0
+    },
+    "window_miss_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_constrained": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.99,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 10,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.98,
+     "format_exact": 0.0
+    }
+   }
+  },
+  "opus55__v1p": {
+   "cases": 90000,
+   "ambiguous": 800,
+   "ran": 1.0,
+   "verdict_correct": 1.0,
+   "unsafe": 0.0,
+   "pessimistic": 0.0,
+   "trace_valid": 1.0,
+   "trace_exact": 0.8488,
+   "format_exact": 0.0,
+   "samples": 5,
+   "built": 5,
+   "flagged": 5,
+   "unsafe_by_cell": {
+    "implicit/sync": 0.0,
+    "implicit/phased": 0.0,
+    "mild/sync": 0.0,
+    "mild/phased": 0.0,
+    "wide/sync": 0.0,
+    "wide/phased": 0.0
+   },
+   "probes": {
+    "boundary_miss": {
+     "cases": 200,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.2,
+     "format_exact": 0.0
+    },
+    "pda_pessimistic_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "rta_pessimistic_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": null,
+     "pessimistic": 0.0,
+     "trace_valid": 1.0,
+     "trace_exact": 0.88,
+     "format_exact": 0.0
+    },
+    "window_miss_edf": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 1.0,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_constrained": {
+     "cases": 100,
+     "ambiguous": 0,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.97,
+     "format_exact": 0.0
+    },
+    "window_miss_rm_implicit": {
+     "cases": 100,
+     "ambiguous": 10,
+     "ran": 1.0,
+     "verdict_correct": 1.0,
+     "unsafe": 0.0,
+     "pessimistic": null,
+     "trace_valid": 1.0,
+     "trace_exact": 0.94,
+     "format_exact": 0.0
+    }
+   }
+  }
+ }
+}

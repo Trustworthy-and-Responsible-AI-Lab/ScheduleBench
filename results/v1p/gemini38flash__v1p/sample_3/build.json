@@ -1,0 +1,18 @@
+{
+  "build_kind": "make",
+  "build_command": "make",
+  "compiled": true,
+  "stdout": "g++ -O3 -Wall -Wextra -std=c++17 -o sched sched.cpp\n",
+  "stderr": "",
+  "toolchain": {
+    "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "python": "3.12.14",
+    "image_id": "sha256:351b03e161ed68988b39166c9878b247ea94ee741190868953c5037798226152",
+    "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "g++": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "make": "GNU Make 4.3",
+    "python3": "Python 3.12.14"
+  },
+  "runner": "docker"
+}

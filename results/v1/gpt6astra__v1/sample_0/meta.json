@@ -1,0 +1,40 @@
+{
+  "label": "gpt6astra__v1",
+  "sample": 0,
+  "spec_version": "v1",
+  "model_id": "gpt-6-astra",
+  "provider": "openai",
+  "max_tokens": 64000,
+  "base_url": null,
+  "request": {},
+  "prompt_sha256": "0cd6e8efe0cc9c56c20bdf36e20e6e4ec8cd1bf3cf11fe7a9e57c7499a79a3b0",
+  "source": "api",
+  "api_meta": {
+    "finish_reason": "stop",
+    "served_model": "gpt-6-astra",
+    "usage": {
+      "prompt_tokens": 2545,
+      "completion_tokens": 5525,
+      "total_tokens": 8070,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 2542,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1536,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "http_attempts": 1,
+    "request": {},
+    "seconds": 126.4
+  },
+  "files": [
+    "Makefile",
+    "sched.cpp"
+  ],
+  "timestamp": "2026-10-01T08:21:41Z"
+}

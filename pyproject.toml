@@ -1,0 +1,30 @@
+[project]
+name = "schedulebench"
+version = "1.0.0"
+description = "ScheduleBench: Evaluating LLM-Generated Real-Time Schedulers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Sanghyun Hong" },
+    { name = "Sibin Mohan" },
+    { name = "Thidapat Chantem" },
+]
+dependencies = ["requests"]
+
+[project.optional-dependencies]
+figures = ["matplotlib"]
+
+[project.scripts]
+schedulebench = "schedulebench.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Trustworthy-and-Responsible-AI-Lab/ScheduleBench"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/schedulebench"]

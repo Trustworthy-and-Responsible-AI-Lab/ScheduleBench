@@ -1,0 +1,72 @@
+{
+  "_comment": "The models to run; README.md explains how to add one. Every model gets the same prompt bytes for a given spec version (prompt.py). 'request' is merged into the API request body and recorded in meta.json; empty = the provider's default settings. Disabled entries run only when named with --only.",
+  "models": [
+    {
+      "label": "opus55",
+      "provider": "anthropic",
+      "model_id": "claude-opus-5-5",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "max_tokens": 64000,
+      "request": {},
+      "enabled": true
+    },
+    {
+      "label": "gpt6astra",
+      "provider": "openai",
+      "model_id": "gpt-6-astra",
+      "api_key_env": "OPENAI_API_KEY",
+      "max_tokens": 64000,
+      "request": {},
+      "enabled": true
+    },
+    {
+      "label": "gemini38flash",
+      "provider": "google",
+      "model_id": "gemini-3.8-flash",
+      "api_key_env": "GEMINI_API_KEY",
+      "max_tokens": 64000,
+      "request": {},
+      "enabled": true
+    },
+    {
+      "label": "kimik3",
+      "provider": "openai_compatible",
+      "model_id": "moonshotai/Kimi-K3:deepinfra",
+      "base_url": "https://router.huggingface.co/v1",
+      "api_key_env": "HF_TOKEN",
+      "max_tokens": 64000,
+      "request": {},
+      "enabled": true,
+      "_note": "open weights, via Hugging Face Inference Providers; serving provider pinned to deepinfra"
+    },
+    {
+      "label": "deepseekv41flash",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash:deepinfra",
+      "base_url": "https://router.huggingface.co/v1",
+      "api_key_env": "HF_TOKEN",
+      "max_tokens": 64000,
+      "request": {},
+      "enabled": true,
+      "_note": "open weights, via Hugging Face Inference Providers; serving provider pinned to deepinfra"
+    },
+    {
+      "label": "local",
+      "provider": "openai_compatible",
+      "model_id": "your-model-name",
+      "base_url": "http://localhost:8000/v1",
+      "max_tokens": 64000,
+      "request": {},
+      "enabled": false,
+      "_note": "template for a model on your own OpenAI-compatible server (vLLM, Ollama, ...); no api_key_env = no key"
+    },
+    {
+      "label": "mock",
+      "provider": "mock",
+      "model_id": "mock",
+      "api_key_env": "NONE",
+      "enabled": false,
+      "_note": "pipeline check without API calls; model_id may be a path to a saved response"
+    }
+  ]
+}

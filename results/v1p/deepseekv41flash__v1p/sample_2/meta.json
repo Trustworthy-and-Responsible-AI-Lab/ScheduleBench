@@ -1,0 +1,39 @@
+{
+  "label": "deepseekv41flash__v1p",
+  "sample": 2,
+  "spec_version": "v1p",
+  "model_id": "deepseek-ai/DeepSeek-V4.1-Flash:deepinfra",
+  "provider": "openai_compatible",
+  "max_tokens": 64000,
+  "base_url": "https://router.huggingface.co/v1",
+  "request": {},
+  "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+  "source": "api",
+  "api_meta": {
+    "finish_reason": "stop",
+    "served_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "usage": {
+      "prompt_tokens": 2935,
+      "total_tokens": 22338,
+      "completion_tokens": 19403,
+      "estimated_cost": 0.0081777472,
+      "prompt_tokens_details": {
+        "cached_tokens": 2816,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "http_attempts": 1,
+    "streamed": true,
+    "request": {},
+    "seconds": 146.6
+  },
+  "files": [
+    "Makefile",
+    "sched.cpp"
+  ],
+  "timestamp": "2026-10-01T19:15:30Z",
+  "re_extracted": "2026-10-01T20:56:20Z"
+}

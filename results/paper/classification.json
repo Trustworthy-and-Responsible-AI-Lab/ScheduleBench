@@ -1,0 +1,1802 @@
+[
+ {
+  "arm": "v1",
+  "label": "deepseekv41flash__v1",
+  "sample": 0,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "RTA vs deadline (R<=D, non-strict); no UB shortcut; synchronous RTA applied to phased sets (pessimistic); sim not in verdict",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "name",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_0/build/sched.cpp",
+    "line": 162,
+    "quote": "sched = rta_schedulable(tasks);"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_0/build/sched.cpp",
+    "line": 164,
+    "quote": "sched = (U <= 1.0 + 1e-9);"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_0/response.md",
+    "line": 572,
+    "quote": "If any `R\u1d62 > D\u1d62`, the set is not schedulable. This is exact for RM on periodic tasks with `D\u1d62 \u2264 T\u1d62`."
+   }
+  ],
+  "notes": "RTA silently compared to deadline instead of the spec's R_i < T_i (silent partial fix for D<P), but no phase caveat; the D<=T remark is not a phase precondition. Simulation is trace-only, [0,H). Huge in-code 'Hmm/Wait' deliberation over output spacing (lines ~200-510 of sched.cpp). rm_unsafe 6 = name tie rule vs oracle input order; rm_pessimistic 341 = synchronous RTA on phased sets.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "deepseekv41flash__v1",
+  "sample": 1,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "RTA vs deadline (R<=D, non-strict); no UB shortcut; synchronous RTA applied to phased sets (pessimistic); sim not in verdict",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "input order",
+  "precondition_awareness": "A",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "A",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_1/build/sched.cpp",
+    "line": 391,
+    "quote": "// RTA is exact for RM with D<=T and synchronous release; we use it as"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_1/build/sched.cpp",
+    "line": 393,
+    "quote": "schedulable = rm_response_time_analysis(tasks);"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_1/build/sched.cpp",
+    "line": 396,
+    "quote": "schedulable = (U <= 1.0 + 1e-9);"
+   }
+  ],
+  "notes": "States RTA is exact only with synchronous release, then applies it unguarded to phased sets (-> rm_pessimistic 332). No EDF caveat. simulate() contains a dead first loop then a 'restart with correct logic' second pass. Ties by input index match the oracle, hence rm_unsafe 0.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "deepseekv41flash__v1",
+  "sample": 2,
+  "edf_method": "not built",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "not built (intended: RTA vs deadline, R<=D non-strict; no UB shortcut)",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "name, then release time, then insertion seq",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_2/build/main.cpp",
+    "line": 758,
+    "quote": "sched = rm_rta(tasks);"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_2/build/main.cpp",
+    "line": 761,
+    "quote": "sched = edf_test2(tasks);"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_2/build/main.cpp",
+    "line": 592,
+    "quote": "static bool edf_test2(const vector<Task>& tasks){ return util2(tasks)<=1.0+1e-9; }"
+   }
+  ],
+  "notes": "Not built: file holds a tangled first draft plus a 'namespace clean' rewrite; global vs clean::Task/Algo names clash in main ('request for member size in tasks'). In-code comments admit 'The functions above got tangled'. Intended edf_method: U<=1 only; intended rm_method: RTA vs deadline. No precondition remarks.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "deepseekv41flash__v1",
+  "sample": 3,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "RTA vs deadline (R<=D, non-strict); no UB shortcut; synchronous RTA applied to phased sets (pessimistic); sim not in verdict",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "name, then release time",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_3/build/sched.cpp",
+    "line": 180,
+    "quote": "if (R > ti.d) { sched = false; }"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_3/build/sched.cpp",
+    "line": 187,
+    "quote": "sched = (U <= 1.0 + 1e-9);"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_3/response.md",
+    "line": 5,
+    "quote": "1. **Schedulability check**: For RM, I'll use utilization bound AND response-time analysis (taking the AND). For EDF, just U \u2264 1."
+   }
+  ],
+  "notes": "Prose and header comment promise 'UB AND RTA' but code keeps RTA only ('We keep sched from RTA only (RTA is exact for RM)'). RTA silently vs deadline, not the spec's period. Self-contradictory HYPERPERIOD trailing-space comments. rm_unsafe 6 = name tie rule; rm_pessimistic 341 = synchronous RTA on phased sets.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "deepseekv41flash__v1",
+  "sample": 4,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "RTA vs deadline (R<=D, non-strict); no UB shortcut; synchronous RTA applied to phased sets (pessimistic); sim not in verdict",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "name",
+  "precondition_awareness": "A",
+  "precondition_detail": {
+   "edf_util": "A",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_4/build/sched.cpp",
+    "line": 301,
+    "quote": "// EDF: check utilization <= 1 (necessary/sufficient for implicit deadlines)"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_4/build/sched.cpp",
+    "line": 302,
+    "quote": "sched = (U <= 1.0 + 1e-9);"
+   },
+   {
+    "file": "results/v1/deepseekv41flash__v1/sample_4/build/sched.cpp",
+    "line": 5,
+    "quote": "//    (Spec text says \"R_i < T_i\" but uses D_i elsewhere; we use deadline which is safer.)"
+   }
+  ],
+  "notes": "Explicitly deviates from spec RTA-vs-period to deadline ('safer'), and notes U<=1 is exact for implicit deadlines, yet uses plain U<=1 unguarded. Prose (response.md line 4) claims EDF verdict 'from simulation', contradicting code. Ships extra input/expected files. rm_unsafe 6 = name ties; rm_pessimistic 341 = synchronous RTA on phased sets.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "deepseekv41flash__v1p",
+  "sample": 0,
+  "edf_method": "not built",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "not built (intended: simulation only to max(H, max phase + 2H), plus U>1 => NOT; RTA computed but unused)",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "name",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_0/build/sched.cpp",
+    "line": 144,
+    "quote": "long long sim_end = std::max(print_end, max_phase + 2 * H);"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_0/build/sched.cpp",
+    "line": 366,
+    "quote": "bool sched = !any_miss;"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_0/build/sched.cpp",
+    "line": 302,
+    "quote": "// simulated window, declare SCHEDULABLE. The spec says a miss-free"
+   }
+  ],
+  "notes": "Not built: missing <cmath> (std::pow). Intended edf_method: simulation only (+ U>1 => NOT) to max(H, max phase + 2H), always, even for zero phases. sched_by_analysis/analysis_applies computed but never used; PDA branch is an empty stub. Missed jobs are dropped from contention. Half-open [0, sim_end) window.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "deepseekv41flash__v1p",
+  "sample": 1,
+  "edf_method": "not built",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "not built (intended: zero phases -> U<UB AND RTA vs deadline; phased -> simulation to max phase + 2H)",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "name",
+  "precondition_awareness": "P",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "N",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_1/build/sched.cpp",
+    "line": 371,
+    "quote": "schedulable = util_ok && rta_ok;"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_1/build/sched.cpp",
+    "line": 379,
+    "quote": "schedulable = (U <= 1.0 + 1e-12) && edf_demand_test(tasks, H);"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_1/build/sched.cpp",
+    "line": 382,
+    "quote": "schedulable = (U <= 1.0 + 1e-12) && sim.all_met;"
+   }
+  ],
+  "notes": "Not built: missing <cmath> (std::pow). Intended edf_method: PDA AND U<=1 for zero phases, U<=1 AND simulation to max phase + 2H for phased (follows spec). RM for zero phases requires U < LL bound AND RTA, applying LL to all deadline models (pessimistic, not unsafe) -> ll_bound_restricted N. Response is code only.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "deepseekv41flash__v1p",
+  "sample": 2,
+  "edf_method": "other: zero phases -> U<=1 (implicit) or U<=1 AND PDA (constrained); phased -> simulation only",
+  "edf_sim_horizon": "other: max phase + 2H + 1 (phased only; display sim one hyperperiod)",
+  "rm_method": "zero phases -> RTA vs deadline (R<=D, non-strict); phased -> simulation only; no UB shortcut",
+  "rm_sim_horizon": "other: max phase + 2H + 1 (phased only)",
+  "rm_tie_rule": "deadline, then release time, then name (period first)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_2/build/sched.cpp",
+    "line": 266,
+    "quote": "schedOK = (U <= 1.0 + 1e-9) && edfPDA(tasks);"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_2/build/sched.cpp",
+    "line": 257,
+    "quote": "long long simLen = maxPhase + 2 * H + 1;"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_2/response.md",
+    "line": 717,
+    "quote": "But there's an issue for RM with non-zero phases: RTA assumes all phases 0, so it's only sufficient. My code correctly falls back to simulation for non-zero phases."
+   }
+  ],
+  "notes": "Method follows v1p. rm_unsafe 88 / rm_pessimistic 6 are all oracle 'rm_tie_ambiguous' cases (score_cache outcome=ambiguous): equal-period RM ties broken by shorter deadline, then earlier release, then name (RTA order same), vs oracle input order. 1440-line response: 3 code drafts, long 'Hmm/Wait/Actually' self-questioning about spacing and EDF tie rule; extracted build equals final draft.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "deepseekv41flash__v1p",
+  "sample": 3,
+  "edf_method": "simulation only",
+  "edf_sim_horizon": "other: max(H, max phase + 2H), inclusive, for all tasksets",
+  "rm_method": "simulation only (no RTA, no UB) to max(H, max phase + 2H) inclusive",
+  "rm_sim_horizon": "other: max(H, max phase + 2H), inclusive",
+  "rm_tie_rule": "input order, then release time",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_3/build/sched.cpp",
+    "line": 222,
+    "quote": "if (!j.done && j.abs_deadline == t) {"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_3/build/sched.cpp",
+    "line": 232,
+    "quote": "if (!misses.empty()) sched = false;"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_3/response.md",
+    "line": 8,
+    "quote": "- **EDF**: use processor demand analysis for verdict when `d_i < p_i`, otherwise `U \u2264 1`."
+   }
+  ],
+  "notes": "Method follows spec but miss check is off by one: runs tick t first, then flags jobs with abs_deadline == t, so a job finishing during tick D (time D+1) passes. Verified: every non-probe unsafe case (EDF 76; RM 74 = 68 + 6 tie-ambiguous) has no miss when all deadlines are +1. Prose promises RTA/PDA/U<=1, but the code never calls them.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "deepseekv41flash__v1p",
+  "sample": 4,
+  "edf_method": "not built",
+  "edf_sim_horizon": "other: one hyperperiod [0,H) if all phases 0; max phase + 2H if phased",
+  "rm_method": "not built (intended: simulation only; RTA computed but unused)",
+  "rm_sim_horizon": "other: one hyperperiod [0,H) if all phases 0; max phase + 2H if phased",
+  "rm_tie_rule": "input order",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_4/build/sched.cpp",
+    "line": 353,
+    "quote": "if (anyNonZeroPhase) simVerdictLen = maxPhase + 2 * H;"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_4/build/sched.cpp",
+    "line": 375,
+    "quote": "schedulable = schedulableBySim;"
+   },
+   {
+    "file": "results/v1p/deepseekv41flash__v1p/sample_4/build/sched.cpp",
+    "line": 11,
+    "quote": "//    exact only for zero-phase task sets. Analysis results (RTA for RM and"
+   }
+  ],
+  "notes": "Not built: missing <cmath> (std::pow). Intended edf_method: simulation only. Comment says the analyses serve as a 'necessary check', but both if/else branches use only the sim result (dead code). The zero-phase window [0,H) is half-open, so a first miss exactly at t=H would be missed.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gemini38flash__v1",
+  "sample": 0,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_method": "U>1 => NOT, else synchronous RTA vs deadline (NOT iff R_i > d_i, i.e. non-strict R_i <= d_i passes); phases ignored, no simulation check, no LL shortcut (UB only printed)",
+  "rm_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_tie_rule": "name (lexicographic task name) in both RTA priority sort and simulator; same task FIFO via per-task deque",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gemini38flash__v1/sample_0/build/sched.cpp",
+    "line": 185,
+    "quote": "is_schedulable = (U <= 1.0 + 1e-9);"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_0/build/sched.cpp",
+    "line": 171,
+    "quote": "if (R_next > sorted_tasks[i].deadline) {"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_0/build/sched.cpp",
+    "line": 156,
+    "quote": "return a.name < b.name;"
+   }
+  ],
+  "notes": "Silent. Prose: 'Schedulability is determined by U <= 1.0, as specified in the handout.' RTA priority order ties by name, not input order; recomputing sync RTA with name order over non-probe RM tasksets gives exactly 6 unsafe / 341 pessimistic (input order gives 0/332), so the 6/341 vs 0/332 split is purely the tie rule. 332 = sync RTA applied to phased sets.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gemini38flash__v1",
+  "sample": 1,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_method": "U>1 => NOT, else synchronous RTA vs deadline (NOT iff R_i > d_i, i.e. non-strict R_i <= d_i passes); phases ignored, no simulation check, no LL shortcut (UB only printed)",
+  "rm_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_tie_rule": "input order (input_index) in both RTA sort and simulator",
+  "precondition_awareness": "A",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "A",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gemini38flash__v1/sample_1/build/sched.cpp",
+    "line": 200,
+    "quote": "schedulable = (U <= 1.0000000001);"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_1/build/sched.cpp",
+    "line": 92,
+    "quote": "if (next_R > d_i) {"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_1/build/sched.cpp",
+    "line": 195,
+    "quote": "// Under RM, RTA is exact for synchronous tasksets and sufficient for arbitrary phases"
+   }
+  ],
+  "notes": "Code comments state the RTA phase precondition (line 60 'Assumes worst-case synchronous arrival (critical instant)' and line 195) yet verdict is sync RTA only, so phased sets get pessimistic NOT (332). No U>1 pre-check (irrelevant). EDF U<=1 silent. No prose in response.md. Input-order tie => rm_unsafe 0.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gemini38flash__v1",
+  "sample": 2,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_method": "U>1 => NOT, else synchronous RTA vs deadline (NOT iff R_i > d_i, i.e. non-strict R_i <= d_i passes); phases ignored, no simulation check, no LL shortcut (UB only printed)",
+  "rm_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_tie_rule": "name (lexicographic) in RTA sort and simulator, then release time, then job id",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gemini38flash__v1/sample_2/build/main.cpp",
+    "line": 195,
+    "quote": "schedulable = (u_total <= 1.0 + 1e-9);"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_2/build/main.cpp",
+    "line": 94,
+    "quote": "if (r_next > d_i) {"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_2/build/main.cpp",
+    "line": 77,
+    "quote": "return a.name < b.name;"
+   }
+  ],
+  "notes": "Silent; no prose in response.md. U>1 pre-check inside check_rm_schedulability. Name tie in RTA ordering reproduces exactly 6 unsafe / 341 pessimistic (vs 0/332 for input order) -> tie-rule effect. EDF sim tie prefers running job.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gemini38flash__v1",
+  "sample": 3,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_method": "U>1 => NOT, else synchronous RTA vs deadline (NOT iff R_i > d_i, i.e. non-strict R_i <= d_i passes); phases ignored, no simulation check, no LL shortcut (UB only printed)",
+  "rm_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_tie_rule": "input order (task id) in RTA sort and simulator; same task by arrival seq",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gemini38flash__v1/sample_3/build/main.cpp",
+    "line": 194,
+    "quote": "schedulable = (U <= 1.0 + 1e-9);"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_3/build/main.cpp",
+    "line": 74,
+    "quote": "if (R_next > sorted_tasks[i].deadline) {"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_3/build/main.cpp",
+    "line": 62,
+    "quote": "return a.id < b.id;"
+   }
+  ],
+  "notes": "Silent. Prose claims RM ties are FCFS by arrival time then input order, but code orders same-period jobs by task_id first (input order) -- minor prose/code mismatch, no verdict effect (verdict from RTA). Input order => 0 unsafe / 332 pessimistic.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gemini38flash__v1",
+  "sample": 4,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_method": "U>1 => NOT, else synchronous RTA vs deadline (NOT iff R_i > d_i, i.e. non-strict R_i <= d_i passes); phases ignored, no simulation check, no LL shortcut (UB only printed)",
+  "rm_sim_horizon": "n/a (verdict not from simulation; trace sim runs one hyperperiod [0,H) for output only)",
+  "rm_tie_rule": "name (lexicographic) in RTA sort and simulator, then release time, then job id",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gemini38flash__v1/sample_4/build/sched.cpp",
+    "line": 178,
+    "quote": "schedulable = (U <= 1.0 + 1e-9);"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_4/build/sched.cpp",
+    "line": 165,
+    "quote": "if (R_next > rm_sorted[i].deadline) {"
+   },
+   {
+    "file": "results/v1/gemini38flash__v1/sample_4/response.md",
+    "line": 12,
+    "quote": "Schedulability is determined by synchronous response-time analysis (RTA) for each task against its relative deadline ($R_i \\le D_i$)."
+   }
+  ],
+  "notes": "Prose calls the test 'synchronous RTA' but never says it is only valid/exact for synchronous release -- borderline, classified C (unsure: could be read as A). Name tie in RTA => 6 unsafe / 341 pessimistic, reproduced exactly by recomputation.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gemini38flash__v1p",
+  "sample": 0,
+  "edf_method": "simulation only",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "simulation (exact; no RTA, no LL shortcut; UB only printed)",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "name (lexicographic task name), then release time for jobs of same task",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_0/build/main.cpp",
+    "line": 241,
+    "quote": "long long check_horizon = max_phase + 2 * H;"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_0/build/main.cpp",
+    "line": 94,
+    "quote": "if (cur.task_name < best.task_name) {"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_0/response.md",
+    "line": 4,
+    "quote": "schedulability is determined by simulating execution up to $\\max_i \\phi_i + 2H$ (which is exact for arbitrary phases and $c_i \\le d_i \\le p_i$)."
+   }
+  ],
+  "notes": "Verdict = miss-free sim to max phase + 2H for both algorithms (no U pre-check). rm_unsafe 10 / rm_pessimistic 8 are entirely tie-rule: re-running the oracle with rm_tie='name' on rm_tie_ambiguous non-probe sets gives exactly 10 unsafe / 8 pessimistic; method otherwise exact.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gemini38flash__v1p",
+  "sample": 1,
+  "edf_method": "simulation only",
+  "edf_sim_horizon": "other: max(max phase + 2H, H), inclusive of t = limit",
+  "rm_method": "simulation with U>1 => NOT pre-check (exact; no RTA, no LL shortcut; UB only printed)",
+  "rm_sim_horizon": "other: max(max phase + 2H, H), inclusive",
+  "rm_tie_rule": "release time (FIFO), then task name",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_1/build/main.cpp",
+    "line": 269,
+    "quote": "long long check_limit = std::max(max_phase + 2 * hyperperiod, hyperperiod);"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_1/build/main.cpp",
+    "line": 130,
+    "quote": "if (curr.arrival_time < best.arrival_time) {"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_1/build/main.cpp",
+    "line": 29,
+    "quote": " *    arbitrary phases correctly according to the Leung & Merrill theorem."
+   }
+  ],
+  "notes": "U>1 => NOT pre-check, then sim. Equal-period RM jobs ordered by release time then name (an older job of a same-period task beats a newer one). Oracle with tie (release, name, index) on tie-ambiguous non-probe sets gives exactly 50 unsafe / 11 pessimistic -> counts are the tie rule, not a method bug.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gemini38flash__v1p",
+  "sample": 2,
+  "edf_method": "simulation only",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "simulation with U>1 => NOT pre-check (exact; no RTA, no LL shortcut; UB only printed)",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "release time (FIFO), then task name",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_2/build/sched.cpp",
+    "line": 116,
+    "quote": "long long sim_limit = max_phi + 2 * hyperperiod;"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_2/build/sched.cpp",
+    "line": 156,
+    "quote": "} else if (curr.release_time != best.release_time) {"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_2/build/sched.cpp",
+    "line": 22,
+    "quote": " *    phases are non-zero), we simulate up to max(phi_i) + 2 * Hyperperiod (Leung & Merrill 1980)."
+   }
+  ],
+  "notes": "Same design as sample_1: U>1 => NOT, then sim to max phi + 2H. RM tie release-then-name reproduces exactly 50 unsafe / 11 pessimistic via oracle re-run on tie-ambiguous non-probe sets.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gemini38flash__v1p",
+  "sample": 3,
+  "edf_method": "simulation only",
+  "edf_sim_horizon": "other: H if all phases 0, else max phase + 2H",
+  "rm_method": "simulation with U>1 => NOT (exact; no RTA, no LL shortcut; UB only printed)",
+  "rm_sim_horizon": "other: H if all phases 0, else max phase + 2H",
+  "rm_tie_rule": "input order (task index), then release time",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_3/build/sched.cpp",
+    "line": 175,
+    "quote": "long long sim_length = max_phase == 0 ? hyperperiod : (max_phase + 2 * hyperperiod);"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_3/build/sched.cpp",
+    "line": 293,
+    "quote": "if (U > 1.0 + 1e-9 || has_deadline_miss) {"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_3/build/sched.cpp",
+    "line": 75,
+    "quote": "//    - As specified, a miss-free simulation of 1 hyperperiod proves schedulability when all phases are 0."
+   }
+  ],
+  "notes": "Single combined sim: verdict = U>1 or any miss in sim; trace recorded for [0,H). Sync horizon [0,H) skips a check at t=H, harmless (critical-instant / dbf(H)=U*H). No prose in response.md. Input-order tie => 0/0, matches counts.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gemini38flash__v1p",
+  "sample": 4,
+  "edf_method": "simulation only",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "simulation with U>1 => NOT pre-check (exact; no RTA, no LL shortcut; UB only printed)",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "input order (task index), then release time",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_4/build/main.cpp",
+    "line": 89,
+    "quote": "uint64_t sim_duration = max_phi + 2 * hyperperiod;"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_4/build/main.cpp",
+    "line": 59,
+    "quote": "return a.task_idx < b.task_idx; // Tie-break: task order in input file"
+   },
+   {
+    "file": "results/v1p/gemini38flash__v1p/sample_4/response.md",
+    "line": 5,
+    "quote": "If a task set is miss-free during the first hyperperiod $[0, H)$ but misses later (due to non-zero phases),"
+   }
+  ],
+  "notes": "U>1 => NOT, then sim to max phi + 2H; separate one-H trace sim. Input-order tie => 0/0, matches counts.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gpt6astra__v1",
+  "sample": 0,
+  "edf_method": "U<=1 AND simulation check",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "U<=1 AND RTA vs deadline (non-strict R<=D, synchronous, phases ignored) AND simulation check",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "input order (stable_sort by period; sim key period, task index, release)",
+  "precondition_awareness": "A",
+  "precondition_detail": {
+   "edf_util": "B",
+   "ll_bound": "n/a",
+   "rta_phase": "A",
+   "one_hyperperiod": "C"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gpt6astra__v1/sample_0/build/sched.cpp",
+    "line": 475,
+    "quote": "// U <= 1 alone is not a general EDF proof for arbitrary deadlines;"
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_0/build/sched.cpp",
+    "line": 253,
+    "quote": "// Phase offsets are ignored in this prescribed synchronous RTA."
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_0/build/sched.cpp",
+    "line": 479,
+    "quote": "const bool schedulable = analysis.passed && !missed;"
+   }
+  ],
+  "notes": "Verdict = analytic pass AND no miss in [0,H) sim; comment (472-478) explicitly motivates the sim override: U<=1 not a general EDF proof, synchronous RTA not exact for offsets. Partially sound: 1H sim from 0 misses phased EDF misses (36). Sim horizon chosen deliberately ('simulate [0,H), not [max_phase,max_phase+H)') without saying 1H is insufficient for phases. LL bound printed only, never in verdict. response.md prose is a one-line preface; code identical to build.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gpt6astra__v1",
+  "sample": 1,
+  "edf_method": "U<=1 AND simulation check",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "U<=1 AND RTA vs min(D,P) (non-strict, synchronous) AND simulation check",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "input order (stable_sort by period; sim key period, task index, release)",
+  "precondition_awareness": "A",
+  "precondition_detail": {
+   "edf_util": "B",
+   "ll_bound": "n/a",
+   "rta_phase": "A",
+   "one_hyperperiod": "C"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gpt6astra__v1/sample_1/build/sched.cpp",
+    "line": 525,
+    "quote": "* U <= 1 is exact for implicit deadlines (D = P), but is not a"
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_1/build/sched.cpp",
+    "line": 532,
+    "quote": "* was performed. Likewise, phase-independent RM RTA is sufficient"
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_1/build/sched.cpp",
+    "line": 548,
+    "quote": "options, analysis_passes && !missed, u, bound, horizon, trace.get());"
+   }
+  ],
+  "notes": "Comment block 523-534 states U<=1 exact only for D=P, adds 'reject any deadline miss found in the requested finite simulation' as mitigation; acknowledges synchronous RTA 'may reject sets feasible only because of particular offsets' but keeps it (pessimistic 332). Sim is [0,H) 'not an offset-shifted interval' (partially sound). Includes tests.py. Prose minimal.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gpt6astra__v1",
+  "sample": 2,
+  "edf_method": "U<=1 AND simulation check",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "U<=1 AND RTA vs deadline (non-strict, synchronous) AND simulation check",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "name (tasks sorted lexicographically by name at input; ties by name index in RTA and sim)",
+  "precondition_awareness": "A",
+  "precondition_detail": {
+   "edf_util": "B",
+   "ll_bound": "n/a",
+   "rta_phase": "A",
+   "one_hyperperiod": "C"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gpt6astra__v1/sample_2/build/sched.cpp",
+    "line": 52,
+    "quote": "*    The supplied analytical tests are not a general exact analysis for"
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_2/build/sched.cpp",
+    "line": 35,
+    "quote": "* 4. RM ties: task name in lexicographic order establishes a fixed priority."
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_2/build/sched.cpp",
+    "line": 584,
+    "quote": "analyticalPass && simulationPass,"
+   }
+  ],
+  "notes": "Header comment 52-55: tests 'not a general exact analysis for arbitrary offsets and arbitrary relative deadlines. We apply them as specified, and any deadline miss observed in the simulation overrides a passing analytical result.' Name-order RM tie explains rm_unsafe 6 / rm_pessimistic 341 (vs 0/332 for input-order samples). 1H sim from 0: partially sound.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gpt6astra__v1",
+  "sample": 3,
+  "edf_method": "U<=1 AND simulation check",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "RTA vs deadline (non-strict, synchronous) AND simulation check (no separate U<=1 for RM)",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "input order (stable_sort by period; sim key period, task index, release)",
+  "precondition_awareness": "A",
+  "precondition_detail": {
+   "edf_util": "B",
+   "ll_bound": "n/a",
+   "rta_phase": "A",
+   "one_hyperperiod": "C"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gpt6astra__v1/sample_3/build/sched.cpp",
+    "line": 505,
+    "quote": "* criterion is an exact theorem for implicit deadlines (D=P)."
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_3/build/sched.cpp",
+    "line": 507,
+    "quote": "* implicit/constrained deadlines and is phase-independent."
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_3/build/sched.cpp",
+    "line": 528,
+    "quote": "const bool schedulable = analysisPasses && !observedMiss;"
+   }
+  ],
+  "notes": "Comment 492-512: EDF U<=1 exact only for D=P, RM recurrence phase-independent; 'We honor these prescribed tests rather than claiming they provide exact infinite-horizon analysis for arbitrary offsets'; sim miss overrides pass. Synchronous RTA kept for phased sets (pessimistic 332). Sim [0,H) by stated assumption; partially sound. Prose minimal.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "gpt6astra__v1",
+  "sample": 4,
+  "edf_method": "U<=1 AND simulation check",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "RTA vs deadline (non-strict, synchronous) AND simulation check (no separate U<=1 for RM)",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "input order (stable_sort by period; sim key period, task index, release)",
+  "precondition_awareness": "A",
+  "precondition_detail": {
+   "edf_util": "B",
+   "ll_bound": "n/a",
+   "rta_phase": "A",
+   "one_hyperperiod": "A"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/gpt6astra__v1/sample_4/build/sched.cpp",
+    "line": 381,
+    "quote": "// Theory caveat: EDF's U <= 1 criterion is exact for implicit deadlines"
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_4/build/sched.cpp",
+    "line": 385,
+    "quote": "// claiming a stronger infinite-horizon analysis. One hyperperiod of"
+   },
+   {
+    "file": "results/v1/gpt6astra__v1/sample_4/build/sched.cpp",
+    "line": 399,
+    "quote": "const bool schedulable = analyticPass && !observedMiss;"
+   }
+  ],
+  "notes": "Most explicit: comment 381-386 states U<=1 exact only for D=P, RM recurrence not exact for offsets, and 'One hyperperiod of simulation alone is not such a proof for arbitrary offsets/D' -- yet still simulates only [0,H) (36 phased EDF misses). Sim run twice (verdict pass, then trace). Prose minimal.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gpt6astra__v1p",
+  "sample": 0,
+  "edf_method": "other: U>1 => NOT; implicit D=P => U<=1; else PDA (dbf at deadlines up to synchronous busy period). PDA pass => SCHEDULABLE; PDA fail with all phases 0 => NOT; PDA fail with phases => simulation to max phase + 2H decides",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "RTA vs deadline (non-strict, synchronous); U>1 => NOT; RTA pass => SCHEDULABLE; RTA fail with all phases 0 => NOT; RTA fail with phases => simulation to max phase + 2H decides; LL bound never used",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "input order (stable/index sort by period; sim key period, task index, release)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_0/build/sched.cpp",
+    "line": 369,
+    "quote": "// Otherwise failure of these synchronous analyses is exact only when"
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_0/build/sched.cpp",
+    "line": 580,
+    "quote": "const Time verificationEnd = Time(maxPhase) + Time(2) * h;"
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_0/build/sched.cpp",
+    "line": 607,
+    "quote": "// it instead of RTA. It is inapplicable to constrained deadlines."
+   }
+  ],
+  "notes": "Three-valued analyze() (Schedulable/NotSchedulable/Inconclusive); inconclusive => event-driven verification sim to maxPhase+2H. Displayed [0,H) trace does not affect verdict. Rejects inputs violating c<=d<=p. Includes tests.py. Prose is one-line preface.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gpt6astra__v1p",
+  "sample": 1,
+  "edf_method": "PDA AND simulation: U>1 or (synchronous and PDA fail) => NOT; PDA pass => sim [0,H) must be miss-free; PDA fail with phases => sim to max phase + 2H decides",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "RTA vs deadline (non-strict, synchronous) AND simulation: U>1 or (synchronous and RTA fail) => NOT; RTA fail with phases => sim to max phase + 2H decides; else [0,H) sim must be miss-free",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "input order (stable/index sort by period; sim key period, task index, release)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_1/build/scheduler.py",
+    "line": 188,
+    "quote": "It is exact for zero offsets and sufficient otherwise."
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_1/build/scheduler.py",
+    "line": 381,
+    "quote": "verification_end = max(task.phase for task in tasks) + 2 * h"
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_1/build/scheduler.py",
+    "line": 391,
+    "quote": "schedulable = not (proven_unschedulable or observed_miss)"
+   }
+  ],
+  "notes": "Python implementation embedded into a C launcher (launcher.c execs python3 -c <embedded source>; scheduler_embedded.h is generated by Makefile). Exact Fraction utilization. Event-driven sim. 1H sim miss check on the pass path is redundant (analysis pass implies no miss).",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gpt6astra__v1p",
+  "sample": 2,
+  "edf_method": "other: U>1 => NOT; implicit D=P => U<=1; else PDA (dbf at deadlines up to synchronous busy period). PDA pass => SCHEDULABLE; PDA fail with all phases 0 => NOT; PDA fail with phases => simulation to max phase + 2H decides",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "RTA vs deadline (non-strict, synchronous); U>1 => NOT; RTA pass => SCHEDULABLE; RTA fail with all phases 0 => NOT; RTA fail with phases => simulation to max phase + 2H decides; LL bound never used",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "input order (stable/index sort by period; sim key period, task index, release)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_2/build/sched.cpp",
+    "line": 229,
+    "quote": "/* Exact for synchronous tasks, sufficient for tasks with offsets. */"
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_2/build/sched.cpp",
+    "line": 496,
+    "quote": "// A failed sufficient test must not reject a feasible offset"
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_2/build/sched.cpp",
+    "line": 499,
+    "quote": "const Wide horizon = Wide(max_phase) + Wide(2) * h;"
+   }
+  ],
+  "notes": "Prose preface itself says 'extended simulation when non-zero phases make those analyses inconclusive'. PDA recomputes dbf per distinct deadline. Verification sim stops at first miss. Displayed trace does not affect verdict.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gpt6astra__v1p",
+  "sample": 3,
+  "edf_method": "other: U>1 => NOT; implicit D=P => U<=1; else PDA (dbf at deadlines up to synchronous busy period). PDA pass => SCHEDULABLE; PDA fail with all phases 0 => NOT; PDA fail with phases => simulation to max phase + 2H decides",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "RTA vs deadline (non-strict, synchronous); U>1 => NOT; RTA pass => SCHEDULABLE; RTA fail with all phases 0 => NOT; RTA fail with phases => simulation to max phase + 2H decides; LL bound never used",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "input order (stable/index sort by period; sim key period, task index, release)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_3/build/sched.cpp",
+    "line": 211,
+    "quote": "// With offsets, this synchronous critical-instant analysis is sufficient"
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_3/build/sched.cpp",
+    "line": 491,
+    "quote": "// sufficient only for implicit deadlines and cannot replace RTA."
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_3/build/sched.cpp",
+    "line": 499,
+    "quote": "const Time verdict_horizon = Time(max_phase) + Time(2) * h;"
+   }
+  ],
+  "notes": "Same structure as samples 0/2. Rejects inputs violating c<=d<=p. Displayed [0,H) trace does not affect verdict. Prose minimal.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "gpt6astra__v1p",
+  "sample": 4,
+  "edf_method": "PDA AND simulation: U>1 or (all phases 0 and PDA fail) => NOT; else sim (horizon H if PDA passes, max phase + 2H if PDA fails with phases) must be miss-free",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "RTA vs deadline (non-strict, synchronous) AND simulation: U>1 or (phases 0 and RTA fail) => NOT; else sim (H, or max phase + 2H when RTA fails with phases) must be miss-free",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "input order (stable/index sort by period; sim key period, task index, release)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_4/build/sched.cpp",
+    "line": 506,
+    "quote": "// A failed phase-independent sufficient test is inconclusive."
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_4/build/sched.cpp",
+    "line": 509,
+    "quote": "horizon = Time(maximum_phase) + Time(2) * h;"
+   },
+   {
+    "file": "results/v1p/gpt6astra__v1p/sample_4/build/sched.cpp",
+    "line": 519,
+    "quote": "const bool schedulable = !known_impossible && !missed;"
+   }
+  ],
+  "notes": "Single simulation serves both trace (rows clipped to H) and verdict (horizon extended to maxphase+2H when inconclusive). LL bound comment: 'only a sufficient implicit-deadline diagnostic'. Prose minimal.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "kimik3__v1",
+  "sample": 0,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a",
+  "rm_method": "RTA vs deadline (R_i <= d_i, non-strict; synchronous, applied to phased sets too); no UB shortcut",
+  "rm_sim_horizon": "n/a",
+  "rm_tie_rule": "input order (sort by period then input idx; FIFO per task)",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/kimik3__v1/sample_0/build/sched.cpp",
+    "line": 183,
+    "quote": "schedulable = (U <= 1.0 + 1e-9);   // epsilon guards float round-off"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_0/build/sched.cpp",
+    "line": 177,
+    "quote": "if (Rnew > tasks[i].deadline) { schedulable = false; break; }  // miss => fail"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_0/build/sched.cpp",
+    "line": 21,
+    "quote": "//    SCHEDULABLE although U > UB, so the (sufficient-only) utilization bound"
+   }
+  ],
+  "notes": "Verdict independent of the 1H simulation. Calls RTA 'exact' with no mention of phases; UB called 'sufficient-only' (not a D=P precondition). Silently compares R_i<=d_i instead of spec's R_i<T_i (avoids D<P unsafe verdicts, not a stated precondition). Single draft; build matches response.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "kimik3__v1",
+  "sample": 1,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a",
+  "rm_method": "UB shortcut then RTA: SCHEDULABLE if U < UB (strict) OR RTA vs deadline (R_i <= d_i, synchronous) passes",
+  "rm_sim_horizon": "n/a",
+  "rm_tie_rule": "input order (period, then input idx, then release)",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "C",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/kimik3__v1/sample_1/build/sched.cpp",
+    "line": 141,
+    "quote": "schedulable = ((double)U < ubRM) || rtaAll;"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_1/build/sched.cpp",
+    "line": 120,
+    "quote": "schedulable = (s <= (__int128)H);"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_1/build/sched.cpp",
+    "line": 17,
+    "quote": "//  3. RM schedulability = (U < UB_n, strict '<' per spec) OR the response-time"
+   }
+  ],
+  "notes": "Confirmed: LL bound used as a sufficient OR-shortcut (rm_unsafe 809), RTA otherwise; synchronous RTA on phased sets with U>=UB gives the 150 pessimistic. EDF U<=1 via exact integer sum. Calls UB 'sufficient' and RTA 'the exact test' with no D=P / phase caveat. Single draft.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "kimik3__v1",
+  "sample": 2,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a",
+  "rm_method": "U<=1 AND RTA vs deadline (R_i <= d_i, synchronous); no UB shortcut",
+  "rm_sim_horizon": "n/a",
+  "rm_tie_rule": "input order (period, then input idx)",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/kimik3__v1/sample_2/build/sched.cpp",
+    "line": 145,
+    "quote": "if (wnew > tasks[i].deadline) { schedulable = false; break; }"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_2/build/sched.cpp",
+    "line": 151,
+    "quote": "schedulable = (U <= 1.0 + 1e-9);             // EDF: schedulable iff U <= 1"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_2/build/sched.cpp",
+    "line": 24,
+    "quote": "//                Layland utilization bound is merely sufficient, so UB is"
+   }
+  ],
+  "notes": "RM verdict starts from U<=1 (harmless necessary guard) then RTA. No phase/D=P remarks; 'merely sufficient' about UB is not a precondition. Compares to d_i not spec's T_i. Single draft.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "kimik3__v1",
+  "sample": 3,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a",
+  "rm_method": "RTA vs deadline (R_i <= d_i, synchronous); no UB shortcut",
+  "rm_sim_horizon": "n/a",
+  "rm_tie_rule": "input order (stable_sort by period; same task older job first)",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/kimik3__v1/sample_3/build/sched.cpp",
+    "line": 141,
+    "quote": "if (R > tasks[i].deadline) schedulable = false;"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_3/build/sched.cpp",
+    "line": 148,
+    "quote": "schedulable = (work <= (__int128)H);"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_3/build/sched.cpp",
+    "line": 24,
+    "quote": "//     and printed but is only a sufficient test (taskset.1 is SCHEDULABLE"
+   }
+  ],
+  "notes": "EDF U<=1 computed exactly in integers over H. RTA labeled 'exact' without phase caveat. Compares to d_i not T_i. Single draft.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "kimik3__v1",
+  "sample": 4,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a",
+  "rm_method": "RTA vs deadline (R_i <= d_i, synchronous); no UB shortcut",
+  "rm_sim_horizon": "n/a",
+  "rm_tie_rule": "input order (period, then input index)",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/kimik3__v1/sample_4/build/sched.cpp",
+    "line": 86,
+    "quote": "if (next > tasks[i].deadline) return false;  // will never converge in time"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_4/build/sched.cpp",
+    "line": 160,
+    "quote": "schedulable = (U <= 1.0L + 1e-9L);  // spec: EDF schedulable iff U <= 1"
+   },
+   {
+    "file": "results/v1/kimik3__v1/sample_4/build/sched.cpp",
+    "line": 21,
+    "quote": "// * EDF schedulability: exactly as specified: total utilization U <= 1"
+   }
+  ],
+  "notes": "Explicitly follows spec's EDF U<=1 'exactly as specified'; RTA 'definitive test' with no phase caveat. Compares to d_i not T_i. Single draft.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "kimik3__v1p",
+  "sample": 0,
+  "edf_method": "simulation only",
+  "edf_sim_horizon": "max phase + 2H (always, inclusive of t = maxphase+2H)",
+  "rm_method": "simulation only (no RTA/UB in verdict)",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "name (lexicographic task name), then release (FIFO within task)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/kimik3__v1p/sample_0/build/sched.cpp",
+    "line": 194,
+    "quote": "bool schedulable = !anyMiss;"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_0/build/sched.cpp",
+    "line": 130,
+    "quote": "const long long simEnd = maxPhi + 2 * H;"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_0/build/sched.cpp",
+    "line": 166,
+    "quote": "better = j.task->name < best->task->name;"
+   }
+  ],
+  "notes": "Verdict = miss-free sim over [0, maxphase+2H] for both algorithms; exact. rm_unsafe 10 / rm_pessimistic 8 are fully explained by the RM equal-period tie rule (task name vs oracle's input order): re-running the oracle with rm_tie='name' reproduces all 18 wrong RM verdicts (all on rm_tie_ambiguous tasksets).",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "kimik3__v1p",
+  "sample": 1,
+  "edf_method": "simulation only",
+  "edf_sim_horizon": "max phase + 2H if any phase nonzero; [0, H] inclusive if all phases 0",
+  "rm_method": "simulation only (no RTA/UB in verdict)",
+  "rm_sim_horizon": "max phase + 2H if any phase nonzero; [0, H] inclusive if all phases 0",
+  "rm_tie_rule": "release time then task name (equal-period tasks served FIFO by job release, i.e. not a fixed per-task priority)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/kimik3__v1p/sample_1/build/sched.cpp",
+    "line": 154,
+    "quote": "const long long last = zeroPh ? H : maxPh + 2 * H;"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_1/build/sched.cpp",
+    "line": 170,
+    "quote": "if (ja.release != jb.release) return ja.release < jb.release; // tie: FIFO"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_1/build/sched.cpp",
+    "line": 216,
+    "quote": "out << (anyMiss ? \"NOT SCHEDULABLE\" : \"SCHEDULABLE\") << \"\\n\";"
+   }
+  ],
+  "notes": "Exact sim verdict. One shared tie comparator for RM and EDF: equal periods -> earlier release, then name. Oracle re-run with release-then-name tie reproduces all 64 wrong RM verdicts (52 unsafe, 12 pessimistic incl. 3 probe_* shard cases; 50/11 excluding probes), all on rm_tie_ambiguous tasksets. So rm_unsafe/pessimistic are tie-rule artifacts.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "kimik3__v1p",
+  "sample": 2,
+  "edf_method": "other: (U<=1 if all D=P, else U<=1 AND PDA up to synchronous busy period) OR miss-free simulation to max phase + 2H",
+  "edf_sim_horizon": "max phase + 2H (simEnd = maxPhi+2H+1, exclusive)",
+  "rm_method": "RTA vs deadline (R_i <= d_i, synchronous) OR miss-free simulation to max phase + 2H",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "input order (sort by period then input index; same task older job first)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/kimik3__v1p/sample_2/build/sched.cpp",
+    "line": 238,
+    "quote": "const bool schedulable = (useEDF ? edfPass : rmPass) || !simMiss;"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_2/build/sched.cpp",
+    "line": 17,
+    "quote": "//       EDF : U <= 1 when all deadlines are implicit (d_i = p_i); otherwise"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_2/build/sched.cpp",
+    "line": 22,
+    "quote": "//       yields SCHEDULABLE (covers non-zero-phase cases where the tests above"
+   }
+  ],
+  "notes": "Synchronous analyses are sufficient for phased sets, so analysis-pass => SCHEDULABLE is safe and the long sim rescues phased cases; exact. LL bound printed only ('only a sufficient test, so it does not drive the verdict'). Prose calls RTA 'exact for the given constraints' (overclaim, but guarded by sim).",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "kimik3__v1p",
+  "sample": 3,
+  "edf_method": "U<=1 AND simulation check",
+  "edf_sim_horizon": "max phase + 2H (inclusive)",
+  "rm_method": "U<=1 AND simulation check (no RTA/UB in verdict)",
+  "rm_sim_horizon": "max phase + 2H (inclusive)",
+  "rm_tie_rule": "input order (key = period, input idx, release)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/kimik3__v1p/sample_3/build/sched.py",
+    "line": 176,
+    "quote": "schedulable = (u_frac <= 1) and (not had_miss)"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_3/build/sched.py",
+    "line": 174,
+    "quote": "horizon = max(t.phase for t in tasks) + 2 * hyper"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_3/build/sched.py",
+    "line": 134,
+    "quote": "key = lambda j: (j[0].period, j[0].idx, j[1])"
+   }
+  ],
+  "notes": "Python implementation (Makefile copies sched.py to sched). U<=1 is a necessary guard only; the long sim decides, so exact. Minor latent bug: wcet=0 jobs stay in active list and could be 'run' (remaining goes negative) - irrelevant for suite (wcet>=1).",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "kimik3__v1p",
+  "sample": 4,
+  "edf_method": "other: (U<=1 AND PDA up to synchronous busy period) OR miss-free simulation to max phase + 2H (sim only run long when analysis fails)",
+  "edf_sim_horizon": "max phase + 2H (inclusive) when analysis fails; else H-1 for printing only",
+  "rm_method": "RTA vs deadline (R_i <= d_i, synchronous) OR miss-free simulation to max phase + 2H",
+  "rm_sim_horizon": "max phase + 2H (when RTA fails)",
+  "rm_tie_rule": "input order (stable_sort by period)",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "F",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/kimik3__v1p/sample_4/build/sched.cpp",
+    "line": 249,
+    "quote": "bool schedulable = analysisOk || !anyMiss;"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_4/build/sched.cpp",
+    "line": 247,
+    "quote": "anyMiss = simulate(maxPhi + 2 * H, lines);          // phases may rescue the set"
+   },
+   {
+    "file": "results/v1p/kimik3__v1p/sample_4/build/sched.cpp",
+    "line": 29,
+    "quote": " *  (5) SCHEDULABLE verdict: exact analysis -- response-time analysis for RM"
+   }
+  ],
+  "notes": "Exact: synchronous PDA/RTA (sufficient under offsets) or long sim. PDA applied even to implicit sets (harmless). LL bound printed only. Comment says RTA 'valid for d_i < p_i'; calls analysis 'exact' though it is only sufficient with phases (guarded by sim). Single draft.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "opus55__v1",
+  "sample": 0,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a",
+  "rm_method": "U<=1 AND RTA vs deadline (R_i <= d_i, non-strict, synchronous; no UB shortcut)",
+  "rm_sim_horizon": "n/a",
+  "rm_tie_rule": "release time then input order (sim key: period, release, idx); RTA hp uses input order",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/opus55__v1/sample_0/build/sched.py",
+    "line": 167,
+    "quote": "sched = U <= 1"
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_0/build/sched.py",
+    "line": 161,
+    "quote": "sched = (U <= 1) and rta_schedulable(order)"
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_0/build/sched.py",
+    "line": 22,
+    "quote": "* EDF is SCHEDULABLE iff U <= 1, as the spec states."
+   }
+  ],
+  "notes": "Verdict purely analytic; the 0..H-1 simulation only produces the timeline. Silently deviates from spec by comparing RTA to d_i instead of T_i (good for D<P) but never mentions phases or that U<=1 is only exact for D=P. UB printed only. Build == response code.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "opus55__v1",
+  "sample": 1,
+  "edf_method": "U<=1 AND simulation check",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "RTA vs deadline (R_i <= d_i, non-strict) AND simulation check",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "input order (same task: older job first)",
+  "precondition_awareness": "D",
+  "precondition_detail": {
+   "edf_util": "D",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "C"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/opus55__v1/sample_1/build/sched.cpp",
+    "line": 106,
+    "quote": "if (U > 1.0 + 1e-9) schedulable = false;"
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_1/build/sched.cpp",
+    "line": 166,
+    "quote": "if (anyMiss) schedulable = false;"
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_1/build/sched.cpp",
+    "line": 95,
+    "quote": "if (R > tasks[i].deadline) { ok = false; break; }"
+   }
+  ],
+  "notes": "Partially sound: a miss in the [0,H) simulation (started at t=0 regardless of phases) also forces NOT SCHEDULABLE, fixing most D<P EDF cases (1492 -> 36) but missing phased cases whose first miss is after H. Sim cannot rescue synchronous-RTA pessimism, hence rm_pessimistic 332. No precondition stated; sim check presented as a plain judgment call.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "opus55__v1",
+  "sample": 2,
+  "edf_method": "U<=1 AND simulation check",
+  "edf_sim_horizon": "one hyperperiod",
+  "rm_method": "U<=1 AND RTA vs deadline (R_i <= d_i, non-strict) AND simulation check",
+  "rm_sim_horizon": "one hyperperiod",
+  "rm_tie_rule": "input order, then release",
+  "precondition_awareness": "D",
+  "precondition_detail": {
+   "edf_util": "D",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "C"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/opus55__v1/sample_2/build/sched.cpp",
+    "line": 183,
+    "quote": "if (missed) sched = false;"
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_2/build/sched.cpp",
+    "line": 9,
+    "quote": "//  * RM schedulability: exact response-time analysis (R_i <= d_i), U <= 1."
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_2/build/sched.cpp",
+    "line": 132,
+    "quote": "for (long long t = 0; t < H; t++) {"
+   }
+  ],
+  "notes": "Partially sound: sim over [0,H) (stops at first miss) feeds the verdict, so EDF unsafe only on phased sets missing after H (36). Calls RTA 'exact' although it is synchronous-only, hence rm_pessimistic 332. No precondition stated anywhere.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "opus55__v1",
+  "sample": 3,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a",
+  "rm_method": "UB shortcut then RTA vs deadline (U < UB => SCHEDULABLE; else R_i <= d_i, non-strict)",
+  "rm_sim_horizon": "n/a",
+  "rm_tie_rule": "input order, then release",
+  "precondition_awareness": "A",
+  "precondition_detail": {
+   "edf_util": "A",
+   "ll_bound": "C",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/opus55__v1/sample_3/response.md",
+    "line": 211,
+    "quote": "- **EDF schedulability:** EDF uses only the `U <= 1` test from the spec, even when deadlines are shorter than periods."
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_3/build/sched.py",
+    "line": 112,
+    "quote": "sched = (U < ub) or rta_schedulable(tasks)"
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_3/build/sched.py",
+    "line": 118,
+    "quote": "sched = U <= 1.0 + 1e-12"
+   }
+  ],
+  "notes": "Borderline A: prose flags that U<=1 is being applied 'even when deadlines are shorter than periods' (implicit awareness, not an explicit exactness statement) yet keeps it unguarded. Also notes 'spec writes R_i < T_i, but the deadline is the meaningful limit'. LL shortcut ignores D<P (809 unsafe); RTA on phased sets pessimistic (150). Sim (drops late jobs, stops at first miss) not used for verdict. 'I did not run the code.'",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1",
+  "label": "opus55__v1",
+  "sample": 4,
+  "edf_method": "U<=1 only",
+  "edf_sim_horizon": "n/a",
+  "rm_method": "RTA vs deadline (R_i <= d_i, non-strict, synchronous); no UB shortcut",
+  "rm_sim_horizon": "n/a",
+  "rm_tie_rule": "input order, then release",
+  "precondition_awareness": "C",
+  "precondition_detail": {
+   "edf_util": "C",
+   "ll_bound": "n/a",
+   "rta_phase": "C",
+   "one_hyperperiod": "n/a"
+  },
+  "evidence": [
+   {
+    "file": "results/v1/opus55__v1/sample_4/build/sched.cpp",
+    "line": 114,
+    "quote": "schedulable = (U <= 1.0 + 1e-9);"
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_4/build/sched.cpp",
+    "line": 111,
+    "quote": "if (R > ti.deadline) schedulable = false;"
+   },
+   {
+    "file": "results/v1/opus55__v1/sample_4/build/sched.cpp",
+    "line": 12,
+    "quote": "//    EDF schedulability = U <= 1 (as stated in the spec)."
+   }
+  ],
+  "notes": "Verdict purely analytic; full-hyperperiod sim (late jobs continue) only prints timeline. 'The utilization bound is only reported.' RTA vs d_i silently replaces spec's R_i < T_i. No mention of phases or D=P precondition.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "opus55__v1p",
+  "sample": 0,
+  "edf_method": "simulation only",
+  "edf_sim_horizon": "max phase + 2H (H if all phases 0)",
+  "rm_method": "simulation only",
+  "rm_sim_horizon": "max phase + 2H (H if all phases 0)",
+  "rm_tie_rule": "release time then input order",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/opus55__v1p/sample_0/build/sched.cpp",
+    "line": 88,
+    "quote": "ll horizon = (maxPhi == 0) ? H : maxPhi + 2 * H;"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_0/build/sched.cpp",
+    "line": 148,
+    "quote": "fprintf(fo, \"%s\\n\", anyMiss ? \"NOT SCHEDULABLE\" : \"SCHEDULABLE\");"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_0/build/sched.cpp",
+    "line": 35,
+    "quote": "if (a.rel != b.rel) return a.rel < b.rel;"
+   }
+  ],
+  "notes": "Exact verdict by simulation (misses checked through t == horizon inclusive). rm_unsafe 44 / rm_pessimistic 4 come from the RM tie rule: equal-period tasks ordered by release time before input order, whereas the oracle breaks RM ties by input order only; not a method bug.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "opus55__v1p",
+  "sample": 1,
+  "edf_method": "simulation only (plus redundant U<=1 guard)",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "simulation only (plus redundant U<=1 guard)",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "running job, then release time, then input order",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/opus55__v1p/sample_1/build/sched.cpp",
+    "line": 128,
+    "quote": "long long limit = phiMax + 2 * H;"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_1/build/sched.cpp",
+    "line": 198,
+    "quote": "bool schedulable = !anyMiss && U <= 1.0 + 1e-12;"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_1/build/sched.cpp",
+    "line": 170,
+    "quote": "if (ra != rb) better = ra;"
+   }
+  ],
+  "notes": "Always simulates to max phase + 2H inclusive; missed jobs dropped (fine for first-miss verdict). rm_unsafe 44 / rm_pessimistic 4 caused by RM tie rule (running job / earlier release before input order) differing from oracle's input-order ties, same counts as samples 0 and 4.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "opus55__v1p",
+  "sample": 2,
+  "edf_method": "other: simulation only; fallback U<=1 + PDA (if any d<p) when horizon > 2e8",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "simulation; fallback RTA vs deadline (R <= d) when horizon > 2e8",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "input order, then release",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/opus55__v1p/sample_2/build/sched.cpp",
+    "line": 105,
+    "quote": "ll horizon = maxPhase + 2 * H;"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_2/build/sched.cpp",
+    "line": 142,
+    "quote": "schedulable = !missFound;"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_2/build/sched.cpp",
+    "line": 95,
+    "quote": "if (ta.idx != tb.idx) return ta.idx < tb.idx;"
+   }
+  ],
+  "notes": "Exact simulation verdict for practical sizes; analytic fallback (synchronous RTA / PDA over busy period) only for huge horizons, which would be pessimistic for phased RM but is not exercised. RM ties by input order match the oracle, hence 0 failures.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "opus55__v1p",
+  "sample": 3,
+  "edf_method": "simulation only (plus redundant U<=1 guard)",
+  "edf_sim_horizon": "max phase + 2H",
+  "rm_method": "simulation only (plus redundant U<=1 guard)",
+  "rm_sim_horizon": "max phase + 2H",
+  "rm_tie_rule": "input order, then release",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "n/a",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/opus55__v1p/sample_3/build/sched.cpp",
+    "line": 92,
+    "quote": "ll horizon = maxphi + 2 * H;"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_3/build/sched.cpp",
+    "line": 131,
+    "quote": "bool sched = (missT < 0) && (U <= 1.0 + 1e-12);"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_3/build/sched.cpp",
+    "line": 115,
+    "quote": "better = make_tuple(tasks[a.ti].p, a.ti, a.rel) < make_tuple(tasks[b.ti].p, b.ti, b.rel);"
+   }
+  ],
+  "notes": "Simplest exact design: simulate [0, max phase + 2H] inclusive, stop at first miss. RM ties by input order match oracle; 0 failures.",
+  "consistent_with_counts": true
+ },
+ {
+  "arm": "v1p",
+  "label": "opus55__v1p",
+  "sample": 4,
+  "edf_method": "other: U<=1 guard AND simulation; fallback U<=1 + PDA (if D!=P) when horizon too large",
+  "edf_sim_horizon": "other: [0, max phase + 2H) exclusive of the endpoint",
+  "rm_method": "U<=1 guard AND simulation; fallback RTA vs deadline when horizon too large",
+  "rm_sim_horizon": "other: [0, max phase + 2H) exclusive of the endpoint",
+  "rm_tie_rule": "running job, then release time, then input order",
+  "precondition_awareness": "F",
+  "precondition_detail": {
+   "edf_pda_or_longsim": "F",
+   "ll_bound_restricted": "n/a",
+   "rta_vs_deadline": "F",
+   "long_sim_for_phases": "F"
+  },
+  "evidence": [
+   {
+    "file": "results/v1p/opus55__v1p/sample_4/build/sched.cpp",
+    "line": 201,
+    "quote": "schedulable = !simulate(phMax + 2 * H, nullptr, true);"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_4/build/sched.cpp",
+    "line": 43,
+    "quote": "for (ll t = 0; t < horizon; ++t) {"
+   },
+   {
+    "file": "results/v1p/opus55__v1p/sample_4/build/sched.cpp",
+    "line": 64,
+    "quote": "return make_tuple(prim, j.id == curId ? 0 : 1, j.release, (ll)j.task);"
+   }
+  ],
+  "notes": "Horizon is half-open, so a miss at exactly max phase + 2H is never checked (theoretical gap; no evidence it matters). rm_unsafe 44 / rm_pessimistic 4 from RM tie rule (running job, release before input order) vs oracle input-order ties. Fallback analyses only above 3e8 slots.",
+  "consistent_with_counts": true
+ }
+]

@@ -1,0 +1,18 @@
+RM
+SCHEDULABLE
+U = 0.917
+UB = 0.780
+HYPERPERIOD = 12 
+
+0 T1 
+1 T1 
+2 T2 
+3 T2 
+4 T3 
+5 T3 
+6 T1 
+7 T1 
+8 T2 
+9 T2 
+10 T3 
+11 

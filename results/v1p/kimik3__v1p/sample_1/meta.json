@@ -1,0 +1,38 @@
+{
+  "label": "kimik3__v1p",
+  "sample": 1,
+  "spec_version": "v1p",
+  "model_id": "moonshotai/Kimi-K3:deepinfra",
+  "provider": "openai_compatible",
+  "max_tokens": 64000,
+  "base_url": "https://router.huggingface.co/v1",
+  "request": {},
+  "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+  "source": "api",
+  "api_meta": {
+    "finish_reason": "stop",
+    "served_model": "moonshotai/Kimi-K3",
+    "usage": {
+      "prompt_tokens": 2998,
+      "total_tokens": 31584,
+      "completion_tokens": 28586,
+      "estimated_cost": 0.4158948,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "http_attempts": 2,
+    "streamed": true,
+    "request": {},
+    "seconds": 1674.0
+  },
+  "files": [
+    "Makefile",
+    "sched.cpp"
+  ],
+  "timestamp": "2026-10-01T16:00:12Z"
+}

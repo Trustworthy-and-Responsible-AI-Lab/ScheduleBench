@@ -1,0 +1,16 @@
+EDF
+SCHEDULABLE
+U = 0.900
+UB = 1.0
+HYPERPERIOD = 10 
+
+0 T1 
+1 T1 
+2 T2 
+3 T2 
+4 T2 
+5 T2 
+6 T2 
+7 T1 
+8 T1 
+9 

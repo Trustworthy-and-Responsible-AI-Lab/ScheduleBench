@@ -1,0 +1,37 @@
+{
+  "label": "gemini38flash__v1p",
+  "sample": 0,
+  "spec_version": "v1p",
+  "model_id": "gemini-3.8-flash",
+  "provider": "google",
+  "max_tokens": 64000,
+  "base_url": null,
+  "request": {},
+  "prompt_sha256": "fd8b301913ab0b36b942e1eddc399b1aaa5705fbdf9e1ed16e9f9d7d1f5dc086",
+  "source": "api",
+  "api_meta": {
+    "finish_reason": "STOP",
+    "served_model": "gemini-3.8-flash",
+    "usage": {
+      "promptTokenCount": 3285,
+      "candidatesTokenCount": 4183,
+      "totalTokenCount": 48219,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3285
+        }
+      ],
+      "thoughtsTokenCount": 40751,
+      "serviceTier": "standard"
+    },
+    "http_attempts": 1,
+    "request": {},
+    "seconds": 184.1
+  },
+  "files": [
+    "Makefile",
+    "main.cpp"
+  ],
+  "timestamp": "2026-10-01T14:51:53Z"
+}

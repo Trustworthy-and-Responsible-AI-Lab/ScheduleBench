@@ -1,0 +1,18 @@
+{
+  "build_kind": "make",
+  "build_command": "make",
+  "compiled": false,
+  "stdout": "g++ -std=c++17 -O2 -Wall -Wextra -o sched sched.cpp\n",
+  "stderr": "sched.cpp: In function \u2018int main(int, char**)\u2019:\nsched.cpp:136:32: error: \u2018pow\u2019 is not a member of \u2018std\u2019\n  136 |         UB = (double)n * (std::pow(2.0, 1.0 / (double)n) - 1.0);\n      |                                ^~~\nsched.cpp:208:16: warning: unused variable \u2018best_key\u2019 [-Wunused-variable]\n  208 |         double best_key = 0;\n      |                ^~~~~~~~\nmake: *** [Makefile:11: sched] Error 1\n",
+  "toolchain": {
+    "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "python": "3.12.14",
+    "image_id": "sha256:d3dd794e9ab8f002f824e135bae0e3a948fd56f718c15fba109099efb0112acb",
+    "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "g++": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "make": "GNU Make 4.3",
+    "python3": "Python 3.12.14"
+  },
+  "runner": "docker"
+}

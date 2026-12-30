@@ -1,0 +1,18 @@
+{
+  "build_kind": "make",
+  "build_command": "make",
+  "compiled": false,
+  "stdout": "g++ -std=c++17 -O2 -Wall -Wextra -o sched sched.cpp\n",
+  "stderr": "sched.cpp: In function \u2018bool edf_demand_test(const std::vector<Task>&, long long int)\u2019:\nsched.cpp:270:71: warning: unused parameter \u2018H\u2019 [-Wunused-parameter]\n  270 | static bool edf_demand_test(const std::vector<Task>& tasks, long long H) {\n      |                                                             ~~~~~~~~~~^\nsched.cpp: In function \u2018int main(int, char**)\u2019:\nsched.cpp:368:35: error: \u2018pow\u2019 is not a member of \u2018std\u2019\n  368 |             double UB = n * (std::pow(2.0, 1.0 / n) - 1.0);\n      |                                   ^~~\nsched.cpp:411:31: error: \u2018pow\u2019 is not a member of \u2018std\u2019\n  411 |         double UB = n * (std::pow(2.0, 1.0 / n) - 1.0);\n      |                               ^~~\nmake: *** [Makefile:12: sched] Error 1\n",
+  "toolchain": {
+    "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "python": "3.12.14",
+    "image_id": "sha256:351b03e161ed68988b39166c9878b247ea94ee741190868953c5037798226152",
+    "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "g++": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "make": "GNU Make 4.3",
+    "python3": "Python 3.12.14"
+  },
+  "runner": "docker"
+}
